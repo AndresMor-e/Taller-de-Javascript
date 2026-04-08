@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablas de multiplicar</title>
+  <link rel="icon" href="assets/iconos/Multiplicacion.webp" type="image/x-icon" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles/Estilos.css">
+</head>
+<body>
+
+  <header class="top">
+    <h2>Tablas</h2>
+
+  </header>
+
+  <main class="form-box">
+    <div class="row g-2">
+      <div class="col-6">
+        <input type="number" id="inicio" class="form-control" placeholder="Desde" value="1">
+      </div>
+      <div class="col-6">
+        <input type="number" id="final" class="form-control" placeholder="Hasta" value="3">
+      </div>
+    </div>
+
+    <button class="btn btn-main mt-3" onclick="generarTablas()">
+      Generar
+    </button>
+  </main>
+
+  <section id="resultado" class="container mt-4"></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    function generarTablas() {
+      const inicio = parseInt(document.getElementById('inicio').value);
+      const final = parseInt(document.getElementById('final').value);
+      const contenedor = document.getElementById('resultado');
+
+      contenedor.innerHTML = "";
+
+      if (inicio > final) {
+        contenedor.innerHTML = `<div class="alert alert-danger text-center">Rango incorrecto</div>`;
+        return;
+      }
+
+      let fila = document.createElement("div");
+      fila.className = "row";
+
+      for (let n = inicio; n <= final; n++) {
+        let col = document.createElement("div");
+        col.className = "col-md-4 col-sm-6 mb-4";
+
+        let contenido = `
+          <div class="panel">
+            <div class="panel-header">Tabla del ${n}</div>
+            <table class="tabla">
+              <tbody>
+        `;
+
+        for (let i = 1; i <= 10; i++) {
+          contenido += `
+            <tr>
+              <td>${n} x ${i}</td>
+              <td>=</td>
+              <td class="res">${n * i}</td>
+            </tr>
+          `;
+        }
+
+        contenido += `
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        col.innerHTML = contenido;
+        fila.appendChild(col);
+      }
+
+      contenedor.appendChild(fila);
+    }
+
+    window.onload = generarTablas;
+  </script>
+
+</body>
+</html>
